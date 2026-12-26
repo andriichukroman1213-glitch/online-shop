@@ -1,0 +1,15 @@
+<%- include('partials/top') %>
+<h1>Кошик</h1>
+<p id="status" class="note" role="status">Завантаження…</p>
+<div class="columns">
+  <ul id="items" class="list"></ul>
+  <div id="summary" class="panel" hidden>
+    <p class="total">Разом <strong id="total"></strong></p>
+    <form id="checkout">
+      <label>Ваш email <input type="email" name="email" required autocomplete="email" value="<%= user?.email ?? '' %>"></label>
+      <button>Оплатити через PayPal</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </div>
+</div>
+<%- include('partials/bottom') %>

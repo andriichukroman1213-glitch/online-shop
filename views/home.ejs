@@ -1,0 +1,31 @@
+<%- include('partials/top') %>
+<section class="hero">
+  <h1>тестовий онлайн магазин</h1>
+  <p>Обирайте, додавайте в кошик і сплачуйте через PayPal.</p>
+  <a href="#catalog" class="button">Дивитися товари</a>
+</section>
+
+<h2 id="catalog">Товари</h2>
+<% if (!products.length) { %>
+  <p class="note">Товарів поки немає.</p>
+<% } %>
+<div class="grid">
+  <% for (const product of products) { %>
+    <article class="card">
+      <div class="photo">
+        <% if (product.image_url) { %>
+          <img src="<%= product.image_url %>" alt="<%= product.name %>" loading="lazy">
+        <% } else { %>
+          <span aria-hidden="true"><%= product.name.charAt(0) %></span>
+        <% } %>
+      </div>
+      <h3><%= product.name %></h3>
+      <p><%= product.description %></p>
+      <div class="buy">
+        <strong><%= money(product.price_cents, product.currency) %></strong>
+        <button type="button" data-id="<%= product.id %>" data-stock="<%= product.stock %>">До кошика</button>
+      </div>
+    </article>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

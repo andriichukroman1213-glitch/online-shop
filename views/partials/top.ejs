@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/uploads/shop-icon.svg">
+  <script type="module" src="/js/<%= script %>.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo">Магазин</a>
+    <nav>
+      <% if (user?.is_admin) { %><a href="/admin" class="link">Адмін-панель</a><% } %>
+      <% if (user) { %>
+        <button type="button" id="logout" class="link">Вийти</button>
+      <% } else { %>
+        <a href="/account" class="link">Увійти</a>
+      <% } %>
+      <a href="/cart" class="cart-link">Кошик <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+  <main>
