@@ -1,13 +1,13 @@
 <%- include('partials/top') %>
 <section class="hero">
-  <h1>тестовий онлайн магазин</h1>
-  <p>Обирайте, додавайте в кошик і сплачуйте через PayPal.</p>
-  <a href="#catalog" class="button">Дивитися товари</a>
+  <h1>Test Online Store</h1>
+  <p>Browse products, add to cart, and pay with PayPal.</p>
+  <a href="#catalog" class="button">View Products</a>
 </section>
 
-<h2 id="catalog">Товари</h2>
+<h2 id="catalog">Products</h2>
 <% if (!products.length) { %>
-  <p class="note">Товарів поки немає.</p>
+  <p class="note">No products yet.</p>
 <% } %>
 <div class="grid">
   <% for (const product of products) { %>
@@ -23,7 +23,7 @@
       <p><%= product.description %></p>
       <div class="buy">
         <strong><%= money(product.price_cents, product.currency) %></strong>
-        <button type="button" data-id="<%= product.id %>" data-stock="<%= product.stock %>">До кошика</button>
+        <button type="button" data-id="<%= product.id %>" data-stock="<%= product.stock %>">Add to Cart</button>
       </div>
     </article>
   <% } %>

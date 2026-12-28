@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,15 +12,15 @@
 </head>
 <body>
   <header class="top">
-    <a href="/" class="logo">Магазин</a>
+    <a href="/" class="logo">Shop</a>
     <nav>
-      <% if (user?.is_admin) { %><a href="/admin" class="link">Адмін-панель</a><% } %>
+      <% if (user?.is_admin) { %><a href="/admin" class="link">Admin Panel</a><% } %>
       <% if (user) { %>
-        <button type="button" id="logout" class="link">Вийти</button>
+        <button type="button" id="logout" class="link">Log Out</button>
       <% } else { %>
-        <a href="/account" class="link">Увійти</a>
+        <a href="/account" class="link">Log In</a>
       <% } %>
-      <a href="/cart" class="cart-link">Кошик <span id="cart-count">0</span></a>
+      <a href="/cart" class="cart-link">Cart <span id="cart-count">0</span></a>
     </nav>
   </header>
   <main>
